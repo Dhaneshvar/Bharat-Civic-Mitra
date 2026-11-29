@@ -1,0 +1,265 @@
+[
+  {
+    "id": "BLR-20261116-7534A9",
+    "issue_type": "garbage",
+    "issue_label": "Accumulated garbage in open area",
+    "risk": "medium",
+    "confidence": 0.95,
+    "summary": "Garbage accumulation in an open area, posing health risks to animals and humans. The presence of cows scavenging through the waste indicates potential harm to livestock and environmental pollution.",
+    "safety_advice": "Avoid direct contact with the garbage. Ensure children and pets stay away from the area. Report the issue to local authorities for cleanup and proper waste management.",
+    "recommended_action": "Notify the municipal waste management department to remove the garbage and implement measures to prevent further accumulation. Consider community awareness campaigns to discourage littering.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T04:11:11.473254",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP Solid Waste Management",
+    "status": "Rejected",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Bengaluru · 11.92410, 79.80770",
+    "created_at": "2026-11-16T04:11:11.473254",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T04:11:11.473254",
+        "note": "Routed to BBMP Solid Waste Management"
+      },
+      {
+        "status": "Acknowledged",
+        "at": "2026-11-16T04:26:57.189227",
+        "note": "Officer action: incident marked Acknowledged."
+      },
+      {
+        "status": "Assigned",
+        "at": "2026-11-16T04:27:07.002213",
+        "note": "Officer action: incident marked Assigned."
+      },
+      {
+        "status": "Rejected",
+        "at": "2026-11-16T04:27:09.293010",
+        "note": "Officer action: incident marked Rejected."
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMfe07ce3435c101eadd6eb25610c51d8e"
+    },
+    "last_action": "Officer action: incident marked Rejected.",
+    "whatsapp_status_update": {
+      "status": "sent",
+      "sid": "SMd80dfd994c929fb155f6fb48255271fa"
+    }
+  },
+  {
+    "id": "PY-20261116-881922",
+    "issue_type": "streetlight",
+    "issue_label": "Non-functional streetlight",
+    "risk": "medium",
+    "confidence": 0.95,
+    "summary": "The streetlight near the user's house has not been functioning for the past 10 days, as shown in the image.",
+    "safety_advice": "Avoid walking in poorly lit areas during nighttime to reduce the risk of accidents or security concerns. Use a flashlight or other light source if necessary.",
+    "recommended_action": "Report the issue to the local municipal authority or electricity board for repair. Provide the exact location of the streetlight to expedite the resolution.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T04:28:51.058087",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "Government of Puducherry · Puducherry Local Administration",
+    "status": "Submitted",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Kaveri Nagar · Ozhukarai · Puducherry · 605004",
+    "state": "Puducherry",
+    "city": "Ozhukarai",
+    "area": "Kaveri Nagar",
+    "pincode": "605004",
+    "civic_portal": "https://py.gov.in/",
+    "created_at": "2026-11-16T04:28:51.058087",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T04:28:51.058087",
+        "note": "Routed to Government of Puducherry · Puducherry Local Administration"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMb3317fc23c0cc48d8c1273bcde58b16b"
+    }
+  },
+  {
+    "id": "PY-20261116-885088",
+    "issue_type": "flooding",
+    "issue_label": "Flooded street",
+    "risk": "critical",
+    "confidence": 0.95,
+    "summary": "The image shows a street heavily flooded with water, posing risks to residents and infrastructure.",
+    "safety_advice": "Avoid entering flooded areas as they may contain hidden hazards such as open manholes or debris. Stay indoors and ensure electrical appliances are turned off to prevent electrocution. Monitor local authorities for updates and evacuation instructions.",
+    "recommended_action": "Contact local municipal authorities or disaster management teams to report the flooding and request immediate drainage and relief measures. Ensure emergency services are aware of the situation.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T05:05:01.028797",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "Government of Puducherry · Puducherry Disaster Management",
+    "status": "Resolved",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Kaveri Nagar · Ozhukarai · Puducherry · 605004",
+    "state": "Puducherry",
+    "city": "Ozhukarai",
+    "area": "Kaveri Nagar",
+    "pincode": "605004",
+    "civic_portal": "https://py.gov.in/",
+    "created_at": "2026-11-16T05:05:01.028797",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T05:05:01.028797",
+        "note": "Routed to Government of Puducherry · Puducherry Disaster Management"
+      },
+      {
+        "status": "Resolved",
+        "at": "2026-11-16T05:09:19.415647",
+        "note": "Officer action: incident marked Resolved."
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM255475f1742ae8a70998e97f8938da80"
+    },
+    "last_action": "Officer action: incident marked Resolved.",
+    "whatsapp_status_update": {
+      "status": "sent",
+      "sid": "SMdba2fc32f3b82b70a2745ff5476d95c6"
+    }
+  },
+  {
+    "id": "PY-20261116-97A5B5",
+    "issue_type": "flooding",
+    "issue_label": "Street Flooding",
+    "risk": "critical",
+    "confidence": 0.95,
+    "summary": "The street is heavily flooded, causing significant disruption and posing safety risks to residents and vehicles.",
+    "safety_advice": "Avoid wading through floodwaters as they may contain harmful contaminants or hidden hazards. Stay indoors and ensure electrical appliances are turned off to prevent electrocution. Monitor updates from local authorities.",
+    "recommended_action": "Contact the local municipal authority to report the flooding and request immediate drainage assistance. Ensure emergency services are aware of the situation if there is a risk to life or property.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T05:06:04.331217",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "Government of Puducherry · Puducherry Disaster Management",
+    "status": "Submitted",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Kaveri Nagar · Ozhukarai · Puducherry · 605004",
+    "state": "Puducherry",
+    "city": "Ozhukarai",
+    "area": "Kaveri Nagar",
+    "pincode": "605004",
+    "civic_portal": "https://py.gov.in/",
+    "created_at": "2026-11-16T05:06:04.331217",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T05:06:04.331217",
+        "note": "Routed to Government of Puducherry · Puducherry Disaster Management"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM4d1a9cac4a24e9f87061c90e545feb67"
+    }
+  },
+  {
+    "id": "PY-20261116-79EC10",
+    "issue_type": "water_leak",
+    "issue_label": "Leaking water pipe",
+    "risk": "medium",
+    "confidence": 0.95,
+    "summary": "Water leakage observed from a pipe in the area, causing water accumulation for the past 3 days.",
+    "safety_advice": "Avoid contact with the leaked water as it may be contaminated. Ensure children and pets stay away from the area.",
+    "recommended_action": "Report the issue to the local water supply authority for immediate repair. Temporary measures such as diverting water flow may be considered to prevent further accumulation.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T05:07:55.916726",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "Government of Puducherry · Puducherry Public Works Department",
+    "status": "Submitted",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Kaveri Nagar · Ozhukarai · Puducherry · 605004",
+    "state": "Puducherry",
+    "city": "Ozhukarai",
+    "area": "Kaveri Nagar",
+    "pincode": "605004",
+    "civic_portal": "https://py.gov.in/",
+    "created_at": "2026-11-16T05:07:55.916726",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T05:07:55.916726",
+        "note": "Routed to Government of Puducherry · Puducherry Public Works Department"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM8171238d6a66dad58511f2c2d33102b8"
+    }
+  },
+  {
+    "id": "PY-20261116-00D7C9",
+    "issue_type": "water_leak",
+    "issue_label": "Water leakage",
+    "risk": "medium",
+    "confidence": 0.95,
+    "summary": "There appears to be a water leak in the area, with water visibly escaping from a pipe or underground source.",
+    "safety_advice": "Avoid contact with the leaked water as it may be contaminated. Ensure children and pets stay away from the area. Be cautious of slippery surfaces.",
+    "recommended_action": "Report the issue to the local water supply authority for immediate repair. If possible, provide details about the location and severity of the leak.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-16T05:08:24.920508",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "Government of Puducherry · Puducherry Public Works Department",
+    "status": "In Progress",
+    "lat": 11.9241,
+    "lng": 79.8077,
+    "address": "Kaveri Nagar · Ozhukarai · Puducherry · 605004",
+    "state": "Puducherry",
+    "city": "Ozhukarai",
+    "area": "Kaveri Nagar",
+    "pincode": "605004",
+    "civic_portal": "https://py.gov.in/",
+    "created_at": "2026-11-16T05:08:24.920508",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-16T05:08:24.920508",
+        "note": "Routed to Government of Puducherry · Puducherry Public Works Department"
+      },
+      {
+        "status": "In Progress",
+        "at": "2026-11-16T05:09:35.406675",
+        "note": "Officer action: incident marked In Progress."
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMe8419a8c621c276ac1ab84ff75ae560b"
+    },
+    "last_action": "Officer action: incident marked In Progress.",
+    "whatsapp_status_update": {
+      "status": "sent",
+      "sid": "SMcf5244df264a50653ee65e3e60ea3c33"
+    }
+  }
+]

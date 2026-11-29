@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Bharat Civic Mitra Voice Forms","version":"0.1.0","description":"Fill web forms by speaking, with approval before final submission.","permissions":["activeTab","scripting"],"action":{"default_title":"Bharat Civic Mitra","default_popup":"popup.html"},"content_scripts":[{"matches":["<all_urls>"],"js":["content.js"],"run_at":"document_idle"}]}
