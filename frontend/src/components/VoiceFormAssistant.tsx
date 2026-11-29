@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronRight, FileText, Mic, Send, ShieldCheck, Train, Volume2 } from 'lucide-react';
 
 type Fields = { from: string; to: string; date: string; passengers: string; className: string };
@@ -6,10 +6,13 @@ const empty: Fields = { from: '', to: '', date: '', passengers: '', className: '
 
 function extractSpeech(text: string): Fields {
   const value = text.toLowerCase();
-  const cities = ['puducherry', 'pondicherry', 'bengaluru', 'bangalore', 'chennai', 'hyderabad', 'mumbai', 'delhi'];
-  const found = cities.filter(city => value.includes(city));
-  const from = found[0] || '';
-  const to = found[1] || '';
+  // Intent-based extraction: locations are captured from the user's grammar,
+  // not from a hard-coded city list. This supports places in any country.
+  const cleanPlace = (raw: string) => raw.replace(/\s+(tomorrow|today|tonight|for|on|by|with|and|i\s+am|we\s+are|please)\b.*$/i, '').replace(/[.,!?]+$/, '').trim().replace(/\s+/g, ' ');
+  const fromMatch = value.match(/(?:from|starting\s+(?:at|from)|leaving\s+(?:from|at))\s+(.+?)(?=\s+(?:to|towards|going\s+to|travel(?:ling|ing)?\s+to)\s+|\s+(?:tomorrow|today|on|for|i\s+am|we\s+are)\b|$)/i);
+  const toMatch = value.match(/(?:to|towards|going\s+to|travel(?:ling|ing)?\s+to)\s+(.+?)(?=\s+(?:tomorrow|today|on|for|with|and|i\s+am|we\s+are|please)\b|$)/i);
+  const from = fromMatch ? cleanPlace(fromMatch[1]) : '';
+  const to = toMatch ? cleanPlace(toMatch[1]) : '';
   const date = value.includes('tomorrow') ? 'Tomorrow' : value.includes('today') ? 'Today' : '';
   const passengers = value.match(/(\d+)\s*(adult|passenger|person)/)?.[1] || (value.includes('one adult') ? '1' : '');
   const className = value.includes('sleeper') ? 'Sleeper' : value.includes('3a') ? '3A' : value.includes('2a') ? '2A' : '';
@@ -22,6 +25,8 @@ export default function VoiceFormAssistant() {
   const [listening, setListening] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [message, setMessage] = useState('I’m ready. Tell me any detail in any order.');
+  const recognitionRef = useRef<any>(null);
+  const keepListeningRef = useRef(false);
   const missing = useMemo(() => Object.entries(fields).filter(([, value]) => !value).map(([key]) => key), [fields]);
 
   const nextQuestion = (nextFields: Fields) => {
@@ -31,14 +36,20 @@ export default function VoiceFormAssistant() {
   };
   const respond = (nextFields: Fields) => { const reply = nextQuestion(nextFields); setMessage(`Bharat Civic Mitra: ${reply}`); const synth = window.speechSynthesis; if (synth) { synth.cancel(); synth.speak(new SpeechSynthesisUtterance(reply)); } };
 
+  const stopListening = () => { keepListeningRef.current = false; recognitionRef.current?.stop(); setListening(false); setMessage('Listening paused. Tap the microphone whenever you want to continue.'); };
   const listen = () => {
+    if (keepListeningRef.current) { stopListening(); return; }
     const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!Recognition) { setMessage('Voice input needs Chrome or Edge. You can type the instruction below.'); return; }
-    const recognition = new Recognition(); recognition.lang = 'en-IN'; recognition.interimResults = false;
-    recognition.onstart = () => setListening(true); recognition.onend = () => setListening(false);
+    keepListeningRef.current = true;
+    const recognition = new Recognition(); recognitionRef.current = recognition; recognition.lang = 'en-IN'; recognition.interimResults = false; recognition.continuous = true; recognition.maxAlternatives = 1;
+    recognition.onstart = () => { setListening(true); setMessage('I’m listening. Speak naturally; tap the button when you are finished.'); };
+    recognition.onend = () => { if (keepListeningRef.current) { try { recognition.start(); } catch { /* browser is already restarting */ } } else setListening(false); };
     recognition.onresult = (event: any) => { const spoken = event.results?.[0]?.[0]?.transcript || ''; const nextFields = extractSpeech(`${transcript} ${spoken}`); setTranscript(prev => [prev, spoken].filter(Boolean).join(' ')); setFields(nextFields); setConfirmed(false); respond(nextFields); };
+    recognition.onerror = (event: any) => { if (event.error === 'not-allowed' || event.error === 'service-not-allowed') { keepListeningRef.current = false; setListening(false); setMessage('Microphone permission is required. Allow microphone access and try again.'); } };
     recognition.start();
   };
+  useEffect(() => () => { keepListeningRef.current = false; recognitionRef.current?.stop(); }, []);
 
   const fillExample = () => { const text = 'Book a train from Puducherry to Bengaluru tomorrow morning for one adult'; const nextFields = extractSpeech(text); setTranscript(text); setFields(nextFields); setConfirmed(false); respond(nextFields); };
   const fillDemo = fillExample;
