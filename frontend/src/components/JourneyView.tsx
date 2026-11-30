@@ -64,8 +64,15 @@ type Journey = { status: 'idle' | 'running' | 'paused' | 'done'; p: number };
 const DEFAULT_START: LatLng = [12.9716, 77.5946];
 const TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-const PHOTO_PROMPT = 'Classify this Bengaluru civic issue, assess its risk, route it to the correct department and create an incident report.';
+const PHOTO_PROMPT = 'I attached a photo of a civic issue. Please help me understand it and prepare the details for my review.';
 const QUICK = ['Report a pothole', 'Check flooding nearby', 'Report garbage overflow', 'Find a safer route'];
+
+const readCivicSession = (): Message[] => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('bharat_civic_ai_session') || 'null');
+    return Array.isArray(saved) && saved.length ? saved : [{ id: 1, sender: 'ai', time: now(), text: 'Describe a civic issue by voice, text or photo. I will prepare a draft for review in Civic Plus.' }];
+  } catch { return [{ id: 1, sender: 'ai', time: now(), text: 'Describe a civic issue by voice, text or photo. I will prepare a draft for review in Civic Plus.' }]; }
+};
 
 const readItinerary = () => {
   try {
@@ -154,9 +161,7 @@ interface Props {
 }
 
 export default function JourneyView({ itineraryToken = 0 }: Props) {
-  const [messages, setMessages] = useState<Message[]>([
-    { id: 1, sender: 'ai', time: now(), text: 'Report a civic issue by voice, text or photo. I will classify it, create an incident number and pin it on the map.' },
-  ]);
+  const [messages, setMessages] = useState<Message[]>(readCivicSession);
   const [input, setInput] = useState('');
   const [voice, setVoice] = useState<VoiceState>('idle');
   const [voiceOpen, setVoiceOpen] = useState(false);
@@ -185,6 +190,14 @@ export default function JourneyView({ itineraryToken = 0 }: Props) {
   const watchRef = useRef<number | null>(null);
   const latest = useRef({ messages, stops, start, photo, located: locStatus === 'ok' });
   latest.current = { messages, stops, start, photo, located: locStatus === 'ok' };
+  useEffect(() => { localStorage.setItem('bharat_civic_ai_session', JSON.stringify(messages.slice(-30))); }, [messages]);
+  const startNewCivicRequest = () => {
+    stopSpeaking();
+    setMessages([{ id: Date.now(), sender: 'ai', time: now(), text: 'What civic issue would you like to report or understand?' }]);
+    setInput(''); setTranscript(''); setPhoto(null); setPhotoMenu(false); setError(''); setCivicIncidents([]);
+    localStorage.removeItem('bharat_civic_ai_draft');
+    window.dispatchEvent(new Event('bharat-civic-draft-updated'));
+  };
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -311,6 +324,13 @@ export default function JourneyView({ itineraryToken = 0 }: Props) {
     setPanel('open');
     const { messages: history, stops: onMap, start: from, located } = latest.current;
     setMessages(m => [...m, { id: Date.now(), sender: 'user', text: message, time: now(), image: attached || undefined }]);
+    const draftLower = message.toLowerCase();
+    const draftIssue = draftLower.match(/pothole|garbage|waste|flood(?:ing)?|street\s?light|water\s?leak|blocked\s?footpath|road\s?damage|traffic\s?hazard/i)?.[0] || '';
+    const draftLocation = draftLower.match(/(?:near|at|in|on)\s+(.+?)(?=\s+(?:it is|this is|and|with|please)\b|$)/i)?.[1] || '';
+    const draftUrgency = draftLower.match(/critical|high risk|urgent|dangerous|unsafe|emergency|medium|low/i)?.[0] || '';
+    const draftDescription = text.trim();
+    localStorage.setItem('bharat_civic_ai_draft', JSON.stringify({ issue: draftIssue, description: draftDescription, location: draftLocation, urgency: draftUrgency, evidence: attached ? 'Photo attached from Civic AI' : '', image: attached || '', updatedAt: Date.now() }));
+    window.dispatchEvent(new Event('bharat-civic-draft-updated'));
 
     let reply = '';
     let places: Place[] = [];
@@ -320,7 +340,9 @@ export default function JourneyView({ itineraryToken = 0 }: Props) {
     let cards: CardItem[] = [];
     let sources: SourceItem[] = [];
     try {
-      const civicReport = !!attached || /\b(report|pothole|garbage|waste|flood|water leak|streetlight|footpath|road hazard|traffic hazard)\b/i.test(message);
+      // Civic AI gathers evidence and prepares a draft only. Civic Plus owns
+      // preview, confirmation, incident creation and WhatsApp notification.
+      const civicReport = false;
       const res = await fetch(civicReport ? '/api/civic/report' : '/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -337,6 +359,15 @@ export default function JourneyView({ itineraryToken = 0 }: Props) {
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || 'Invalid response');
+      if (attached) {
+        const previewRes = await fetch('/api/civic/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ preview: true, image: attached, message: text.trim(), lat: from[0], lng: from[1] }) });
+        const previewData = await previewRes.json();
+        if (previewData.incident) {
+          const p = previewData.incident;
+          localStorage.setItem('bharat_civic_ai_draft', JSON.stringify({ issue: p.issue_label || draftIssue, description: text.trim(), location: p.address || draftLocation, urgency: p.risk || '', evidence: 'Photo attached from Civic AI', image: attached, department: p.department || '', confidence: p.confidence || '', updatedAt: Date.now() }));
+          window.dispatchEvent(new Event('bharat-civic-draft-updated'));
+        }
+      }
       if (civicReport) {
         const incident = data.incident;
         setCivicIncidents(prev => [incident, ...prev.filter(i => i.id !== incident.id)]);
@@ -578,6 +609,10 @@ export default function JourneyView({ itineraryToken = 0 }: Props) {
                 <VolumeX className="w-4 h-4" />
               </button>
             )}
+            <button onClick={startNewCivicRequest} aria-label="Start a new civic request" title="New civic request"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[#f5c36b] hover:bg-[#f5c36b]/15 hover:text-[#fff8e8]">
+              <span className="text-xl leading-none">+</span>
+            </button>
             <button onClick={() => setPanel(p => (p === 'open' ? 'min' : 'open'))}
               aria-label={panel === 'open' ? 'Minimize chat' : 'Expand chat'} title={panel === 'open' ? 'Minimize' : 'Expand'}
               className="w-8 h-8 rounded-full flex items-center justify-center text-blue-200/80 hover:bg-white/10 hover:text-white">

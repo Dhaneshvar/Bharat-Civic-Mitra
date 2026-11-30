@@ -480,6 +480,34 @@ serp_client = SerpApiClient()
 # REST API Endpoints
 # -------------------------------------------------------------
 
+@app.route('/api/voice/interpret', methods=['POST'])
+def voice_form_interpret():
+    """Extract arbitrary form fields from a natural voice transcript."""
+    payload = request.get_json(silent=True) or {}
+    messages = payload.get('messages') or []
+    transcript = str(payload.get('transcript') or '')[:6000]
+    if messages:
+        transcript = '\n'.join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)[-6000:]
+    current = payload.get('fields') or {}
+    if not transcript:
+        return jsonify({'fields': current, 'assistant_message': 'Tell me what you would like to fill.'})
+    if _azure_config() is None:
+        return jsonify({'fields': current, 'assistant_message': 'I heard you. Please continue with the next missing detail.'})
+    prompt = """You are a form-filling voice agent. Extract only facts the user explicitly said. Locations may be any city, state, country, airport or station. Understand ranges such as '3 to 4 passengers' as '3-4'. Words such as travel, travelling, place, ticket, book, train, flight, bus and journey are actions, not locations; never put them into from or to. Merge with existing fields and never overwrite a confirmed field with a weaker guess. Return ONLY valid JSON with fields from, to, date, passengers, className and assistant_message. Never invent missing values. Ask one natural next question only when a required field is missing."""
+    try:
+        msg = _azure_chat_raw([
+            {'role': 'system', 'content': prompt},
+            {'role': 'user', 'content': json.dumps({'transcript': transcript, 'existing_fields': current})}
+        ], temperature=0.1, max_tokens=500)
+        content = msg.get('content') if isinstance(msg, dict) else str(msg)
+        content = re.sub(r'^```json\s*|\s*```$', '', content.strip())
+        result = json.loads(content)
+        fields = {key: str(result.get(key) or current.get(key) or '') for key in ['from', 'to', 'date', 'passengers', 'className']}
+        return jsonify({'fields': fields, 'assistant_message': result.get('assistant_message') or 'I updated the fields from what you said.'})
+    except Exception as exc:
+        logger.warning('Voice form interpretation failed: %s', exc)
+        return jsonify({'fields': current, 'assistant_message': 'I could not interpret that clearly. Please say the missing detail once more.'})
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     """Health status and active SerpApi configuration state"""

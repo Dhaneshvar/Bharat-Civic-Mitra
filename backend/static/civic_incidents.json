@@ -261,5 +261,245 @@
       "status": "sent",
       "sid": "SMcf5244df264a50653ee65e3e60ea3c33"
     }
+  },
+  {
+    "id": "KA-20261130-063692",
+    "issue_type": "flooding",
+    "issue_label": "Severe waterlogging on a residential street",
+    "risk": "critical",
+    "confidence": 0.95,
+    "summary": "The image shows a residential street heavily flooded with water, making it inaccessible for pedestrians and vehicles. The flooding poses a significant risk to public safety and property.",
+    "safety_advice": "Avoid entering the flooded area to prevent accidents or health hazards. Stay indoors if possible and ensure electrical appliances are turned off to avoid electrocution risks.",
+    "recommended_action": "Immediate action is required to drain the water and identify the cause of flooding. The municipal water and drainage department should be notified to deploy pumps and clear blockages. Long-term measures to improve drainage infrastructure should also be considered.",
+    "evidence_match": "match",
+    "evidence_match_note": "The visual evidence clearly supports the classification of the issue as flooding, with no discrepancies.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T12:26:11.506135",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Storm Water Drainage",
+    "status": "Submitted",
+    "lat": 12.904400920413922,
+    "lng": 77.70325551352306,
+    "address": "Doddakannalli · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Doddakannalli",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T12:26:11.506135",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T12:26:11.506135",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Storm Water Drainage"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMdcd2ff62a89a626b337baf354a0ab3cb"
+    }
+  },
+  {
+    "id": "KA-20261130-1CA76C",
+    "issue_type": "garbage",
+    "issue_label": "Garbage",
+    "risk": "medium",
+    "confidence": 0.62,
+    "summary": "it's an issue in garbage",
+    "safety_advice": "Keep a safe distance and avoid the affected area until it is inspected.",
+    "recommended_action": "Inspect and assign a civic response team.",
+    "evidence_match": "uncertain",
+    "evidence_match_note": "The AI compared the description with the attached evidence.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T12:36:24.082528",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Solid Waste Management",
+    "status": "Submitted",
+    "lat": 12.90449399288113,
+    "lng": 77.70334038523991,
+    "address": "Doddakannalli · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Doddakannalli",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T12:36:24.082528",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T12:36:24.082528",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Solid Waste Management"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMb152695f0eccf18939bdb6bca84d4f27"
+    }
+  },
+  {
+    "id": "KA-20261130-A21CF1",
+    "issue_type": "garbage",
+    "issue_label": "Garbage",
+    "risk": "medium",
+    "confidence": 0.62,
+    "summary": "i  see some issue in my garbage",
+    "safety_advice": "Keep a safe distance and avoid the affected area until it is inspected.",
+    "recommended_action": "Inspect and assign a civic response team.",
+    "evidence_match": "uncertain",
+    "evidence_match_note": "The AI compared the description with the attached evidence.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T12:48:04.360405",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Solid Waste Management",
+    "status": "Submitted",
+    "lat": 12.904548731502468,
+    "lng": 77.70331937927087,
+    "address": "Doddakannalli · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Doddakannalli",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T12:48:04.360405",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T12:48:04.360405",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Solid Waste Management"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM5744a80c43e5bd732d81df9d5770bd99"
+    }
+  },
+  {
+    "id": "KA-20261130-1F8731",
+    "issue_type": "garbage",
+    "issue_label": "Garbage",
+    "risk": "medium",
+    "confidence": 0.62,
+    "summary": "I feel the same some kind of garbage and some kind of smoke eating happening",
+    "safety_advice": "Keep a safe distance and avoid the affected area until it is inspected.",
+    "recommended_action": "Inspect and assign a civic response team.",
+    "evidence_match": "uncertain",
+    "evidence_match_note": "The AI compared the description with the attached evidence.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T13:02:15.774003",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Solid Waste Management",
+    "status": "Submitted",
+    "lat": 12.904506752848917,
+    "lng": 77.70330430025054,
+    "address": "Doddakannalli · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Doddakannalli",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T13:02:15.774003",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T13:02:15.774003",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Solid Waste Management"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM70f0c318f614614894fcd4a7a9690be6"
+    }
+  },
+  {
+    "id": "KA-20261130-8334F9",
+    "issue_type": "flooding",
+    "issue_label": "Severe waterlogging on a residential street",
+    "risk": "critical",
+    "confidence": 0.95,
+    "summary": "The image shows a residential street heavily flooded with water, making it inaccessible for pedestrians and vehicles. This poses a significant risk to public safety and property.",
+    "safety_advice": "Avoid entering the flooded area as it may contain hidden hazards such as open manholes or electrical risks. Stay indoors and contact emergency services if necessary.",
+    "recommended_action": "Immediate action is required to drain the water and identify the cause of flooding. The municipal water and drainage department should be notified to deploy pumps and clear the water. Long-term measures should be taken to improve drainage infrastructure in the area.",
+    "evidence_match": "match",
+    "evidence_match_note": "The visual evidence clearly supports the classification of the issue as flooding.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T13:19:56.162423",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Storm Water Drainage",
+    "status": "Submitted",
+    "lat": 12.903957,
+    "lng": 77.706655,
+    "address": "Carmelaram · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Carmelaram",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T13:19:56.162423",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T13:19:56.162423",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Storm Water Drainage"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SM8e6566a2d528923c89a1b2d8768c79dc"
+    }
+  },
+  {
+    "id": "KA-20261130-9490B2",
+    "issue_type": "flooding",
+    "issue_label": "Road blockage due to flooding",
+    "risk": "critical",
+    "confidence": 0.95,
+    "summary": "The road is heavily flooded, causing significant obstruction to traffic and pedestrian movement.",
+    "safety_advice": "Avoid the area as it is unsafe for both vehicles and pedestrians. Use alternative routes and stay updated on weather conditions.",
+    "recommended_action": "Deploy emergency response teams to drain the water and clear the road. Inspect drainage systems in the area to prevent future flooding.",
+    "evidence_match": "match",
+    "evidence_match_note": "The image clearly shows a flooded road, which aligns with the reported issue of road blockage.",
+    "next_action": "The responsible department will review the evidence and assign a field team.",
+    "reported_at": "2026-11-30T13:41:22.279816",
+    "progress_url": "https://lookate-civic.onrender.com/?incident=",
+    "department": "BBMP / Karnataka civic services · BBMP Storm Water Drainage",
+    "status": "Submitted",
+    "lat": 12.903957,
+    "lng": 77.706655,
+    "address": "Carmelaram · Bengaluru · Karnataka · 560035",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "Carmelaram",
+    "pincode": "560035",
+    "civic_portal": "https://www.bbmp.gov.in/",
+    "created_at": "2026-11-30T13:41:22.279816",
+    "timeline": [
+      {
+        "status": "Submitted",
+        "at": "2026-11-30T13:41:22.279816",
+        "note": "Routed to BBMP / Karnataka civic services · BBMP Storm Water Drainage"
+      }
+    ],
+    "phone_escalation": {
+      "status": "Not requested"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "sid": "SMc5770c42edd174c80dad5a2c367e2b1a"
+    }
   }
 ]
